@@ -1,0 +1,448 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9ecb,#ffc6df,#ffd8ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+#hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:0;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#ff4f8b;
+    transform:rotate(45deg);
+    animation:floatUp linear infinite;
+    opacity:.4;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#ff4f8b;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-10px;
+    left:0;
+}
+
+.heart::after{
+    left:-10px;
+    top:0;
+}
+
+@keyframes floatUp{
+
+0%{
+transform:translateY(110vh) rotate(45deg);
+opacity:0;
+}
+
+20%{
+opacity:.4;
+}
+
+100%{
+transform:translateY(-120vh) rotate(45deg);
+opacity:0;
+}
+
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container{
+
+position:relative;
+width:95%;
+max-width:900px;
+height:90vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+z-index:2;
+
+}
+
+/* ===========================
+   PAGE CARD
+=========================== */
+
+.page{
+
+display:none;
+
+width:100%;
+height:100%;
+
+padding:45px;
+
+background:rgba(255,255,255,.22);
+
+backdrop-filter:blur(18px);
+
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,.4);
+
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+
+text-align:center;
+
+animation:fade .5s ease;
+
+overflow:auto;
+
+}
+
+.page.active{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* ===========================
+   TEXT
+=========================== */
+
+.title{
+
+font-size:4rem;
+
+font-family:'Dancing Script',cursive;
+
+color:white;
+
+margin-bottom:20px;
+
+text-shadow:0 5px 15px rgba(0,0,0,.2);
+
+}
+
+.subtitle{
+
+font-size:1.2rem;
+
+color:white;
+
+max-width:600px;
+
+line-height:1.8;
+
+margin-bottom:45px;
+
+}
+
+h2{
+
+font-size:2.3rem;
+
+color:white;
+
+margin-bottom:25px;
+
+}
+
+p{
+
+font-size:1.1rem;
+
+color:white;
+
+line-height:1.8;
+
+margin-bottom:25px;
+
+}
+
+/* ===========================
+   AUDIO
+=========================== */
+
+audio{
+
+width:100%;
+
+max-width:500px;
+
+margin-top:20px;
+
+margin-bottom:40px;
+
+border-radius:50px;
+
+}
+
+/* ===========================
+   IMAGES
+=========================== */
+
+.photo{
+
+width:100%;
+
+max-width:500px;
+
+border-radius:25px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+margin-bottom:35px;
+
+object-fit:cover;
+
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.buttons{
+
+display:flex;
+
+gap:20px;
+
+justify-content:center;
+
+align-items:center;
+
+margin-top:25px;
+
+flex-wrap:wrap;
+
+}
+
+button{
+
+padding:15px 35px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+font-weight:600;
+
+background:white;
+
+color:#ff3b82;
+
+transition:.3s;
+
+box-shadow:0 10px 20px rgba(0,0,0,.15);
+
+}
+
+button:hover{
+
+transform:translateY(-4px) scale(1.04);
+
+background:#ff3b82;
+
+color:white;
+
+}
+
+button:active{
+
+transform:scale(.96);
+
+}
+
+/* ===========================
+   COUNTER
+=========================== */
+
+.counter{
+
+position:absolute;
+
+bottom:20px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+background:rgba(255,255,255,.3);
+
+backdrop-filter:blur(10px);
+
+padding:10px 22px;
+
+border-radius:30px;
+
+color:white;
+
+font-weight:600;
+
+}
+
+/* ===========================
+   END MESSAGE
+=========================== */
+
+.ending{
+
+font-size:1.3rem;
+
+max-width:650px;
+
+line-height:2;
+
+}
+
+/* ===========================
+   SCROLLBAR
+=========================== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#ff6ba4;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:transparent;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+.page{
+
+padding:25px;
+
+}
+
+.title{
+
+font-size:2.8rem;
+
+}
+
+h2{
+
+font-size:1.8rem;
+
+}
+
+p{
+
+font-size:1rem;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+.buttons{
+
+flex-direction:column;
+
+width:100%;
+
+}
+
+.photo{
+
+max-width:100%;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.title{
+
+font-size:2.3rem;
+
+}
+
+.subtitle{
+
+font-size:1rem;
+
+}
+
+.counter{
+
+font-size:.9rem;
+
+}
+
+}
